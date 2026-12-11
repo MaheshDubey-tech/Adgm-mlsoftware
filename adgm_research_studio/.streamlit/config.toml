@@ -1,0 +1,21 @@
+[global]
+developmentMode = false
+
+[client]
+showSidebarNavigation = false
+
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "0.0.0.0"
+port = 8501
+headless = true
+
+[theme]
+base = "light"
+primaryColor = "#111111"
+backgroundColor = "#FAF8F4"
+secondaryBackgroundColor = "#EFECE4"
+textColor = "#111111"
+font = "sans serif"

@@ -1,0 +1,22 @@
+# Python environments & caches
+.venv/
+adgm_research_studio/.pydeps/
+adgm_research_studio/.runtime_home/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend dependencies & build artifacts
+frontend/node_modules/
+frontend/dist/
+
+# Local runtime databases & generated artifacts
+*.db
+*.db-journal
+data/models/
+data/reports/
+adgm_research_studio/assets/models/
+adgm_research_studio/reports/generated/
+
+# OS files
+.DS_Store
