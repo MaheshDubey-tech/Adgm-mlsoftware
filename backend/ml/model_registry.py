@@ -1,18 +1,9 @@
 import json
 from typing import Any, Dict, List, Optional
-import pandas as pd
 from sqlalchemy.orm import Session
 
 from ..database import DATA_DIR, DATASETS_DIR, MODELS_DIR
 from ..models import ActivityLog, AerodynamicObservation, Dataset, ModelVersion, SensorObservation
-from .aero_engine import prepare_aero_feature_frame, train_aero_model
-from .data_generator import (
-    AERO_ALL_FEATURES,
-    SENSOR_ALL_FEATURES,
-    generate_synthetic_aero_dataset,
-    generate_synthetic_sensor_dataset,
-)
-from .sensor_engine import train_sensor_model
 
 
 def log_activity(db: Session, category: str, title: str, details: str = "", severity: str = "INFO") -> None:
@@ -26,7 +17,10 @@ def next_version_tag(db: Session, domain: str) -> str:
     return f"v1.0.{count}"
 
 
-def load_dataset_dataframe(db: Session, dataset_id: int, approved_only: bool = True) -> pd.DataFrame:
+def load_dataset_dataframe(db: Session, dataset_id: int, approved_only: bool = True):
+    import pandas as pd
+    from .aero_engine import prepare_aero_feature_frame
+
     ds = db.query(Dataset).filter(Dataset.id == dataset_id).first()
     if not ds:
         raise ValueError(f"Dataset id={dataset_id} not found.")
@@ -119,6 +113,8 @@ def train_and_register_model(
     )
 
     if domain == "sensor":
+        from .sensor_engine import train_sensor_model
+
         target = "condition_label"
         result = train_sensor_model(
             df=df,
@@ -157,6 +153,8 @@ def train_and_register_model(
             notes=notes,
         )
     else:
+        from .aero_engine import train_aero_model
+
         target = target_column or "drag_coefficient"
         result = train_aero_model(
             df=df,
@@ -343,6 +341,13 @@ def seed_initial_data_and_models(db: Session) -> None:
     existing_datasets = db.query(Dataset).count()
     if existing_datasets > 0:
         return
+
+    from .data_generator import (
+        AERO_ALL_FEATURES,
+        SENSOR_ALL_FEATURES,
+        generate_synthetic_aero_dataset,
+        generate_synthetic_sensor_dataset,
+    )
 
     # 1. Sensor baseline dataset
     sensor_df = generate_synthetic_sensor_dataset(count=420, seed=42)

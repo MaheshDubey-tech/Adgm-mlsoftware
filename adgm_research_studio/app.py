@@ -29,29 +29,51 @@ st.set_page_config(
 from core.config import APP_SUBTITLE, APP_TITLE
 from core.styles import apply_scientific_theme
 from database.db import init_db
-from pages.architecture_page import render_architecture_page
-from pages.embedded_perf import render_embedded_perf_page
-from pages.engineering_sims import render_engineering_sims_page
-from pages.literature_centre import render_literature_centre_page
-from pages.ml_benchmark import render_ml_benchmark_page
-from pages.overview import render_overview_page
-from pages.reports_page import render_reports_page
-from pages.signal_quality import render_signal_quality_page
-from pages.validation_centre import render_validation_centre_page
 
 init_db()
 apply_scientific_theme()
 
+
+def _render_active(section_name: str) -> None:
+    if section_name == "A. Research Overview":
+        from pages.overview import render_overview_page
+        render_overview_page()
+    elif section_name == "B. Independent ML Benchmark Lab":
+        from pages.ml_benchmark import render_ml_benchmark_page
+        render_ml_benchmark_page()
+    elif section_name == "C. Embedded Performance Lab":
+        from pages.embedded_perf import render_embedded_perf_page
+        render_embedded_perf_page()
+    elif section_name == "D. Engineering Simulation Lab":
+        from pages.engineering_sims import render_engineering_sims_page
+        render_engineering_sims_page()
+    elif section_name == "E. Signal Quality Research":
+        from pages.signal_quality import render_signal_quality_page
+        render_signal_quality_page()
+    elif section_name == "F. Verification & Validation Centre":
+        from pages.validation_centre import render_validation_centre_page
+        render_validation_centre_page()
+    elif section_name == "G. Research Literature Centre":
+        from pages.literature_centre import render_literature_centre_page
+        render_literature_centre_page()
+    elif section_name == "H. Research Reports (PDF / CSV)":
+        from pages.reports_page import render_reports_page
+        render_reports_page()
+    else:
+        from pages.architecture_page import render_architecture_page
+        render_architecture_page()
+
+
 SECTIONS = {
-    "A. Research Overview": ("1. Overview", render_overview_page),
-    "B. Independent ML Benchmark Lab": ("2. ML Benchmark", render_ml_benchmark_page),
-    "C. Embedded Performance Lab": ("3. Compute Profiler", render_embedded_perf_page),
-    "D. Engineering Simulation Lab": ("4. Simulations", render_engineering_sims_page),
-    "E. Signal Quality Research": ("5. Signal Quality", render_signal_quality_page),
-    "F. Verification & Validation Centre": ("6. V&V Centre", render_validation_centre_page),
-    "G. Research Literature Centre": ("7. Literature", render_literature_centre_page),
-    "H. Research Reports (PDF / CSV)": ("8. Reports", render_reports_page),
-    "Conceptual System Visualization": ("9. Architecture", render_architecture_page),
+    "A. Research Overview": "1. Overview",
+    "B. Independent ML Benchmark Lab": "2. ML Benchmark",
+    "C. Embedded Performance Lab": "3. Compute Profiler",
+    "D. Engineering Simulation Lab": "4. Simulations",
+    "E. Signal Quality Research": "5. Signal Quality",
+    "F. Verification & Validation Centre": "6. V&V Centre",
+    "G. Research Literature Centre": "7. Literature",
+    "H. Research Reports (PDF / CSV)": "8. Reports",
+    "Conceptual System Visualization": "9. Architecture",
 }
 
 section_names = list(SECTIONS.keys())
@@ -91,7 +113,7 @@ st.markdown(
 # Visual Research Pathway Breadcrumb Strip
 pathway_chips = []
 for idx, sec_name in enumerate(section_names):
-    short_lbl = SECTIONS[sec_name][0]
+    short_lbl = SECTIONS[sec_name]
     cls = "pathway-step pathway-step-active" if st.session_state.active_section == sec_name else "pathway-step"
     pathway_chips.append(f'<span class="{cls}">{short_lbl}</span>')
 st.markdown(
@@ -100,4 +122,4 @@ st.markdown(
 )
 
 # Render Active Research Module
-SECTIONS[st.session_state.active_section][1]()
+_render_active(st.session_state.active_section)

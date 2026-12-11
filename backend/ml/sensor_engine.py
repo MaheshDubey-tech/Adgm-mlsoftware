@@ -5,8 +5,6 @@ from typing import Any, Dict, List, Tuple
 import joblib
 import numpy as np
 import pandas as pd
-import torch
-import torch.nn as nn
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
@@ -23,22 +21,27 @@ SENSOR_MODEL_FAMILIES = {
 }
 
 
-class PyTorchSensorNet(nn.Module):
-    """Multi-layer perceptron for aerospace sensor condition classification."""
+def _build_pytorch_sensor_net(input_dim: int, num_classes: int = 3):
+    import torch.nn as nn
 
-    def __init__(self, input_dim: int, num_classes: int = 3):
-        super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(input_dim, 64),
-            nn.ReLU(),
-            nn.Dropout(0.15),
-            nn.Linear(64, 32),
-            nn.ReLU(),
-            nn.Linear(32, num_classes),
-        )
+    class PyTorchSensorNet(nn.Module):
+        """Multi-layer perceptron for aerospace sensor condition classification."""
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.net(x)
+        def __init__(self, in_dim: int, n_cls: int):
+            super().__init__()
+            self.net = nn.Sequential(
+                nn.Linear(in_dim, 64),
+                nn.ReLU(),
+                nn.Dropout(0.15),
+                nn.Linear(64, 32),
+                nn.ReLU(),
+                nn.Linear(32, n_cls),
+            )
+
+        def forward(self, x):
+            return self.net(x)
+
+    return PyTorchSensorNet(input_dim, num_classes)
 
 
 def _train_pytorch_classifier(
@@ -46,10 +49,13 @@ def _train_pytorch_classifier(
     y_train: np.ndarray,
     epochs: int,
     seed: int,
-) -> Tuple[PyTorchSensorNet, List[float]]:
+) -> Tuple[Any, List[float]]:
+    import torch
+    import torch.nn as nn
+
     torch.manual_seed(seed)
     np.random.seed(seed)
-    model = PyTorchSensorNet(input_dim=X_train.shape[1], num_classes=len(SENSOR_CLASSES))
+    model = _build_pytorch_sensor_net(input_dim=X_train.shape[1], num_classes=len(SENSOR_CLASSES))
     optimizer = torch.optim.Adam(model.parameters(), lr=0.008, weight_decay=1e-4)
     criterion = nn.CrossEntropyLoss()
 
@@ -118,6 +124,8 @@ def train_sensor_model(
     scaler_path = artifact_dir / f"sensor_{version_tag}_{model_family}_scaler.joblib"
 
     if model_family == "PyTorchMLP":
+        import torch
+
         pt_model, loss_history = _train_pytorch_classifier(X_train_scaled, y_train, epochs=epochs, seed=random_seed)
         pt_model.eval()
         with torch.no_grad():
@@ -207,8 +215,10 @@ def predict_sensor_rows(
     X_scaled = scaler.transform(X)
 
     if model_family == "PyTorchMLP":
+        import torch
+
         ckpt = torch.load(artifact_path, map_location="cpu", weights_only=True)
-        model = PyTorchSensorNet(input_dim=ckpt["input_dim"], num_classes=ckpt["num_classes"])
+        model = _build_pytorch_sensor_net(input_dim=ckpt["input_dim"], num_classes=ckpt["num_classes"])
         model.load_state_dict(ckpt["state_dict"])
         model.eval()
         with torch.no_grad():

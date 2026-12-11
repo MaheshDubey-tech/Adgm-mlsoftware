@@ -6,25 +6,19 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from .database import Base, SessionLocal, engine
-from .ml.model_registry import seed_initial_data_and_models
+from .database import Base, engine
 from .routers import analytics, aero, ml, overview, reports, sensors, studio
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        seed_initial_data_and_models(db)
-    finally:
-        db.close()
     yield
 
 
 app = FastAPI(
-    title="ADGM INTELLIGENCE API",
-    description="Machine Learning, Sensor Intelligence & Non-Weaponized Aerodynamic Research Platform",
+    title="ADGM Research Studio API",
+    description="Computational Research, Machine Learning Benchmarking & Engineering Validation Platform",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -37,21 +31,21 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(studio.router)
 app.include_router(overview.router)
 app.include_router(sensors.router)
 app.include_router(aero.router)
 app.include_router(ml.router)
 app.include_router(analytics.router)
 app.include_router(reports.router)
-app.include_router(studio.router)
 
 
 @app.get("/api/health")
 def health_check():
     return {
         "status": "ok",
-        "platform": "ADGM INTELLIGENCE",
-        "mode": "offline-ready",
+        "platform": "ADGM Research Studio",
+        "mode": "ready",
     }
 
 

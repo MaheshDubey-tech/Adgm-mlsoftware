@@ -7,9 +7,8 @@ from typing import Any, Callable, Dict, List, Optional
 import joblib
 import numpy as np
 import psutil
-import torch
 
-from ml_benchmarks.trainer import SmallBenchmarkMLP
+from ml_benchmarks.trainer import build_benchmark_mlp
 
 
 def get_host_hardware_info() -> Dict[str, Any]:
@@ -51,8 +50,10 @@ def profile_model_latency(
     is_torch = model_path.suffix == ".pt"
 
     if is_torch:
+        import torch
+
         ckpt = torch.load(model_path, map_location="cpu", weights_only=True)
-        model = SmallBenchmarkMLP(ckpt["input_dim"], ckpt["num_classes"])
+        model = build_benchmark_mlp(ckpt["input_dim"], ckpt["num_classes"])
         model.load_state_dict(ckpt["state_dict"])
         model.eval()
         tensor_x = torch.tensor(sample_x, dtype=torch.float32)

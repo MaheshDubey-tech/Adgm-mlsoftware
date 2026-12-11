@@ -12,9 +12,14 @@ export const StudioOverview: React.FC = () => {
   const [title, setTitle] = useState('Controlled computational study');
   const [notes, setNotes] = useState('Defined parameter envelope and reference criteria.');
   const [msg, setMsg] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const load = () => {
-    api.studioOverview().then(setData).catch(() => {});
+    setError(null);
+    api
+      .studioOverview()
+      .then(setData)
+      .catch((err) => setError(err instanceof Error ? err.message : 'Unable to reach Studio API'));
   };
 
   useEffect(() => {
@@ -33,7 +38,17 @@ export const StudioOverview: React.FC = () => {
     load();
   };
 
-  if (!data) return <div className="p-6 text-sm text-[#4A463F]">Loading Research Overview...</div>;
+  if (error) {
+    return (
+      <div className="aero-card rounded-xl p-6 space-y-3">
+        <div className="text-sm font-semibold text-[#111111]">Could not load Research Overview</div>
+        <div className="text-xs font-mono text-[#4A463F]">{error}</div>
+        <button onClick={load} className="studio-btn-primary">Retry</button>
+      </div>
+    );
+  }
+
+  if (!data) return <div className="aero-card rounded-xl p-6 text-sm text-[#4A463F]">Loading Research Overview...</div>;
 
   return (
     <div className="space-y-6">

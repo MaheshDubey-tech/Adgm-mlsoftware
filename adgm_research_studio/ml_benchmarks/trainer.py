@@ -5,8 +5,6 @@ from typing import Any, Dict, List
 import joblib
 import numpy as np
 import pandas as pd
-import torch
-import torch.nn as nn
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
@@ -26,21 +24,26 @@ SUPPORTED_MODELS = [
 ]
 
 
-class SmallBenchmarkMLP(nn.Module):
-    """Compact feed-forward neural network for tabular classification benchmarks."""
+def build_benchmark_mlp(input_dim: int, num_classes: int):
+    import torch.nn as nn
 
-    def __init__(self, input_dim: int, num_classes: int):
-        super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(input_dim, 32),
-            nn.ReLU(),
-            nn.Linear(32, 16),
-            nn.ReLU(),
-            nn.Linear(16, num_classes),
-        )
+    class SmallBenchmarkMLP(nn.Module):
+        """Compact feed-forward neural network for tabular classification benchmarks."""
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.net(x)
+        def __init__(self, in_dim: int, n_cls: int):
+            super().__init__()
+            self.net = nn.Sequential(
+                nn.Linear(in_dim, 32),
+                nn.ReLU(),
+                nn.Linear(32, 16),
+                nn.ReLU(),
+                nn.Linear(16, n_cls),
+            )
+
+        def forward(self, x):
+            return self.net(x)
+
+    return SmallBenchmarkMLP(input_dim, num_classes)
 
 
 def train_and_evaluate_classifier(
@@ -85,9 +88,12 @@ def train_and_evaluate_classifier(
     ts_tag = int(time.time() * 1000) % 10_000_000
 
     if model_name == "Small Neural Network (PyTorch MLP)":
+        import torch
+        import torch.nn as nn
+
         torch.manual_seed(random_state)
         np.random.seed(random_state)
-        model = SmallBenchmarkMLP(X_train_proc.shape[1], len(class_labels))
+        model = build_benchmark_mlp(X_train_proc.shape[1], len(class_labels))
         optimizer = torch.optim.Adam(model.parameters(), lr=0.01, weight_decay=1e-4)
         criterion = nn.CrossEntropyLoss()
         X_t = torch.tensor(X_train_proc, dtype=torch.float32)

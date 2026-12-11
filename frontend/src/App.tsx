@@ -1,17 +1,18 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { PATHWAY_STEPS, Sidebar } from './components/Sidebar';
 import { PageId } from './types';
 import { StudioOverview } from './pages/StudioOverview';
-import { StudioMLBenchmark } from './pages/StudioMLBenchmark';
-import { StudioEmbeddedPerf } from './pages/StudioEmbeddedPerf';
-import { StudioEngineeringSims } from './pages/StudioEngineeringSims';
-import { StudioSignalQuality } from './pages/StudioSignalQuality';
-import { StudioValidationCentre } from './pages/StudioValidationCentre';
-import { StudioLiteratureCentre } from './pages/StudioLiteratureCentre';
-import { StudioReports } from './pages/StudioReports';
-import { StudioArchitecture } from './pages/StudioArchitecture';
-import { SensorAnalytics } from './pages/SensorAnalytics';
-import { AerodynamicLab } from './pages/AerodynamicLab';
+
+const StudioMLBenchmark = lazy(() => import('./pages/StudioMLBenchmark').then((m) => ({ default: m.StudioMLBenchmark })));
+const StudioEmbeddedPerf = lazy(() => import('./pages/StudioEmbeddedPerf').then((m) => ({ default: m.StudioEmbeddedPerf })));
+const StudioEngineeringSims = lazy(() => import('./pages/StudioEngineeringSims').then((m) => ({ default: m.StudioEngineeringSims })));
+const StudioSignalQuality = lazy(() => import('./pages/StudioSignalQuality').then((m) => ({ default: m.StudioSignalQuality })));
+const StudioValidationCentre = lazy(() => import('./pages/StudioValidationCentre').then((m) => ({ default: m.StudioValidationCentre })));
+const StudioLiteratureCentre = lazy(() => import('./pages/StudioLiteratureCentre').then((m) => ({ default: m.StudioLiteratureCentre })));
+const StudioReports = lazy(() => import('./pages/StudioReports').then((m) => ({ default: m.StudioReports })));
+const StudioArchitecture = lazy(() => import('./pages/StudioArchitecture').then((m) => ({ default: m.StudioArchitecture })));
+const SensorAnalytics = lazy(() => import('./pages/SensorAnalytics').then((m) => ({ default: m.SensorAnalytics })));
+const AerodynamicLab = lazy(() => import('./pages/AerodynamicLab').then((m) => ({ default: m.AerodynamicLab })));
 
 export function App() {
   const [activePage, setActivePage] = useState<PageId>('studio-overview');
@@ -87,7 +88,9 @@ export function App() {
             })}
           </div>
 
-          {renderPage()}
+          <Suspense fallback={<div className="aero-card rounded-xl p-6 text-sm text-[#4A463F]">Loading module...</div>}>
+            {renderPage()}
+          </Suspense>
         </div>
       </main>
     </div>

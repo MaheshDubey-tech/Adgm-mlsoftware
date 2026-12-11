@@ -5,15 +5,13 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from ..database import get_db
-from ..ml.aero_engine import AERO_MODEL_FAMILIES
-from ..ml.data_generator import AERO_ALL_FEATURES, SENSOR_ALL_FEATURES
 from ..ml.model_registry import (
     compare_model_versions,
     log_activity,
+    seed_initial_data_and_models,
     serialize_model_version,
     train_and_register_model,
 )
-from ..ml.sensor_engine import SENSOR_MODEL_FAMILIES
 from ..models import AerodynamicObservation, Dataset, ModelVersion, SensorObservation
 from ..schemas import TrainModelRequest
 
@@ -22,6 +20,11 @@ router = APIRouter(prefix="/api/ml", tags=["Machine Learning Lab"])
 
 @router.get("/options")
 def get_ml_lab_options(db: Session = Depends(get_db)):
+    from ..ml.aero_engine import AERO_MODEL_FAMILIES
+    from ..ml.data_generator import AERO_ALL_FEATURES, SENSOR_ALL_FEATURES
+    from ..ml.sensor_engine import SENSOR_MODEL_FAMILIES
+
+    seed_initial_data_and_models(db)
     datasets = db.query(Dataset).order_by(Dataset.id.asc()).all()
     ds_list = []
     for d in datasets:

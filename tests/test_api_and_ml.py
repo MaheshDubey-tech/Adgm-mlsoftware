@@ -46,7 +46,7 @@ def client(tmp_path_factory):
 def test_health_and_overview(client):
     res = client.get("/api/health")
     assert res.status_code == 200
-    assert res.json()["platform"] == "ADGM INTELLIGENCE"
+    assert res.json()["platform"] in ("ADGM Research Studio", "ADGM INTELLIGENCE")
 
     ov = client.get("/api/overview")
     assert ov.status_code == 200

@@ -1,14 +1,11 @@
 import io
-import json
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import List, Optional
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, Response
-import numpy as np
-import pandas as pd
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 STUDIO_DIR = Path(__file__).resolve().parent.parent.parent / "adgm_research_studio"
@@ -30,20 +27,17 @@ from database.db import (  # noqa: E402
     save_simulation_run,
     upsert_vv_record,
 )
-from ml_benchmarks.datasets import inspect_dataframe, load_benign_dataset  # noqa: E402
-from ml_benchmarks.profiler import get_host_hardware_info, profile_model_latency  # noqa: E402
-from ml_benchmarks.trainer import SUPPORTED_MODELS, train_and_evaluate_classifier  # noqa: E402
-from reports.pdf_generator import export_studio_csv_bundle, generate_studio_pdf_report  # noqa: E402
-from signal_quality.processor import FILTER_TYPES, WAVEFORM_TYPES, run_signal_quality_experiment  # noqa: E402
-from simulations.cantilever_beam import MATERIALS_E_GPA, simulate_cantilever_beam  # noqa: E402
-from simulations.heat_conduction import THERMAL_MATERIALS, simulate_heat_conduction_1d  # noqa: E402
-from validation.engine import cantilever_sensitivity_and_uncertainty, heat_sensitivity_analysis  # noqa: E402
 
 router = APIRouter(prefix="/api/studio", tags=["ADGM Research Studio"])
 
+_DB_READY = False
+
 
 def _ensure_db():
-    init_db()
+    global _DB_READY
+    if not _DB_READY:
+        init_db()
+        _DB_READY = True
 
 
 # ---------------- Pydantic Schemas ----------------
@@ -220,6 +214,9 @@ def remove_studio_experiment(experiment_id: int):
 
 @router.get("/ml/datasets")
 def get_ml_datasets_info(choice: str = "Wine Recognition (UCI Public)"):
+    from ml_benchmarks.datasets import inspect_dataframe, load_benign_dataset
+    from ml_benchmarks.trainer import SUPPORTED_MODELS
+
     _ensure_db()
     df, target_col, meta = load_benign_dataset(choice)
     info = inspect_dataframe(df, target_col)
@@ -260,6 +257,9 @@ def get_ml_datasets_info(choice: str = "Wine Recognition (UCI Public)"):
 
 @router.post("/ml/run")
 def run_studio_ml_benchmark(payload: MLRunRequest):
+    from ml_benchmarks.datasets import inspect_dataframe, load_benign_dataset
+    from ml_benchmarks.trainer import SUPPORTED_MODELS, train_and_evaluate_classifier
+
     _ensure_db()
     df, target_col, meta = load_benign_dataset(payload.dataset_choice)
     info = inspect_dataframe(df, target_col)
@@ -329,6 +329,10 @@ async def run_studio_csv_ml(
     model_name: str = Form("Random Forest"),
     is_synthetic: bool = Form(False),
 ):
+    import pandas as pd
+    from ml_benchmarks.datasets import inspect_dataframe
+    from ml_benchmarks.trainer import train_and_evaluate_classifier
+
     _ensure_db()
     content = await file.read()
     df = pd.read_csv(io.BytesIO(content))
@@ -377,6 +381,8 @@ async def run_studio_csv_ml(
 
 @router.get("/perf/info")
 def studio_perf_info():
+    from ml_benchmarks.profiler import get_host_hardware_info
+
     _ensure_db()
     ml_models = [m for m in fetch_all("ml_benchmarks") if Path(m["model_file_path"]).exists()]
     return {
@@ -388,6 +394,8 @@ def studio_perf_info():
 
 @router.post("/perf/run")
 def run_studio_perf(payload: PerfRunRequest):
+    from ml_benchmarks.profiler import profile_model_latency
+
     _ensure_db()
     try:
         res = profile_model_latency(payload.model_file_path, iterations=payload.iterations)
@@ -422,6 +430,9 @@ def run_studio_perf(payload: PerfRunRequest):
 
 @router.get("/sim/presets")
 def get_simulation_presets():
+    from simulations.cantilever_beam import MATERIALS_E_GPA
+    from simulations.heat_conduction import THERMAL_MATERIALS
+
     return {
         "beam_materials": MATERIALS_E_GPA,
         "thermal_materials": THERMAL_MATERIALS,
@@ -430,6 +441,8 @@ def get_simulation_presets():
 
 @router.post("/sim/cantilever")
 def run_cantilever_sim(payload: CantileverRequest):
+    from simulations.cantilever_beam import simulate_cantilever_beam
+
     _ensure_db()
     res = simulate_cantilever_beam(
         length_m=payload.length_m,
@@ -506,6 +519,8 @@ def run_cantilever_sim(payload: CantileverRequest):
 
 @router.post("/sim/heat")
 def run_heat_sim(payload: HeatRequest):
+    from simulations.heat_conduction import simulate_heat_conduction_1d
+
     _ensure_db()
     res = simulate_heat_conduction_1d(
         length_m=payload.length_m,
@@ -586,6 +601,8 @@ def run_heat_sim(payload: HeatRequest):
 
 @router.post("/signal/run")
 def run_studio_signal(payload: SignalRequest):
+    from signal_quality.processor import FILTER_TYPES, WAVEFORM_TYPES, run_signal_quality_experiment
+
     out = run_signal_quality_experiment(
         waveform_type=payload.waveform_type,
         sample_rate_hz=payload.sample_rate_hz,
@@ -667,6 +684,9 @@ def remove_vv_record(experiment_id: str):
 
 @router.post("/vv/sensitivity")
 def run_vv_sensitivity(payload: SensitivityRequest):
+    import numpy as np
+    from validation.engine import cantilever_sensitivity_and_uncertainty, heat_sensitivity_analysis
+
     uq = cantilever_sensitivity_and_uncertainty(
         length_m=payload.length_m,
         youngs_modulus_gpa=payload.youngs_modulus_gpa,
@@ -731,6 +751,8 @@ def list_studio_reports():
 
 @router.post("/reports/pdf")
 def create_studio_pdf(payload: StudioReportRequest):
+    from reports.pdf_generator import generate_studio_pdf_report
+
     _ensure_db()
     info = generate_studio_pdf_report(
         title=payload.title,
@@ -746,6 +768,8 @@ def create_studio_pdf(payload: StudioReportRequest):
 
 @router.get("/reports/csv")
 def download_studio_csv():
+    from reports.pdf_generator import export_studio_csv_bundle
+
     _ensure_db()
     info = export_studio_csv_bundle()
     return FileResponse(path=info["file_path"], media_type="text/csv", filename=info["filename"])

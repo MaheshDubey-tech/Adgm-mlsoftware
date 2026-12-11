@@ -3,18 +3,10 @@ import json
 from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
-import pandas as pd
 from sqlalchemy.orm import Session
 
 from ..database import DATASETS_DIR, get_db
-from ..ml.data_generator import (
-    SENSOR_CLASSES,
-    extract_sensor_features,
-    generate_synthetic_sensor_dataset,
-    validate_and_clean_sensor_df,
-)
-from ..ml.model_registry import log_activity, refresh_dataset_counts
-from ..ml.sensor_engine import predict_sensor_rows
+from ..ml.model_registry import log_activity, refresh_dataset_counts, seed_initial_data_and_models
 from ..models import Dataset, ModelVersion, SensorObservation
 from ..schemas import ApproveObservationsRequest, SensorGenerateRequest, SensorObservationCreate
 
@@ -72,6 +64,7 @@ def list_sensor_observations(
     limit: int = 120,
     db: Session = Depends(get_db),
 ):
+    seed_initial_data_and_models(db)
     q = db.query(SensorObservation)
     if dataset_id:
         q = q.filter(SensorObservation.dataset_id == dataset_id)
@@ -115,6 +108,10 @@ def analyze_manual_sensor_observation(
     payload: SensorObservationCreate,
     db: Session = Depends(get_db),
 ):
+    import pandas as pd
+    from ..ml.data_generator import SENSOR_CLASSES, validate_and_clean_sensor_df
+    from ..ml.sensor_engine import predict_sensor_rows
+
     raw_df = pd.DataFrame(
         [
             {
@@ -205,6 +202,9 @@ def analyze_manual_sensor_observation(
 
 @router.post("/generate")
 def generate_sensor_data(payload: SensorGenerateRequest, db: Session = Depends(get_db)):
+    import pandas as pd
+    from ..ml.data_generator import generate_synthetic_sensor_dataset
+
     df = generate_synthetic_sensor_dataset(
         count=payload.count,
         seed=payload.seed,
@@ -288,6 +288,10 @@ async def upload_sensor_csv(
     approve_for_training: bool = Form(True),
     db: Session = Depends(get_db),
 ):
+    import pandas as pd
+    from ..ml.data_generator import validate_and_clean_sensor_df
+    from ..ml.sensor_engine import predict_sensor_rows
+
     content = await file.read()
     try:
         raw_df = pd.read_csv(io.BytesIO(content))

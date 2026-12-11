@@ -5,8 +5,6 @@ from typing import Any, Dict, List, Tuple
 import joblib
 import numpy as np
 import pandas as pd
-import torch
-import torch.nn as nn
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import train_test_split
@@ -23,21 +21,26 @@ AERO_MODEL_FAMILIES = {
 }
 
 
-class PyTorchAeroRegressor(nn.Module):
-    """Multi-layer perceptron for aerodynamic drag coefficient / force regression."""
+def _build_pytorch_aero_regressor(input_dim: int):
+    import torch.nn as nn
 
-    def __init__(self, input_dim: int):
-        super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(input_dim, 64),
-            nn.ReLU(),
-            nn.Linear(64, 32),
-            nn.ReLU(),
-            nn.Linear(32, 1),
-        )
+    class PyTorchAeroRegressor(nn.Module):
+        """Multi-layer perceptron for aerodynamic drag coefficient / force regression."""
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.net(x)
+        def __init__(self, in_dim: int):
+            super().__init__()
+            self.net = nn.Sequential(
+                nn.Linear(in_dim, 64),
+                nn.ReLU(),
+                nn.Linear(64, 32),
+                nn.ReLU(),
+                nn.Linear(32, 1),
+            )
+
+        def forward(self, x):
+            return self.net(x)
+
+    return PyTorchAeroRegressor(input_dim)
 
 
 def prepare_aero_feature_frame(df: pd.DataFrame) -> pd.DataFrame:
@@ -55,10 +58,13 @@ def _train_pytorch_regressor(
     y_train: np.ndarray,
     epochs: int,
     seed: int,
-) -> Tuple[PyTorchAeroRegressor, List[float]]:
+) -> Tuple[Any, List[float]]:
+    import torch
+    import torch.nn as nn
+
     torch.manual_seed(seed)
     np.random.seed(seed)
-    model = PyTorchAeroRegressor(input_dim=X_train.shape[1])
+    model = _build_pytorch_aero_regressor(input_dim=X_train.shape[1])
     optimizer = torch.optim.Adam(model.parameters(), lr=0.01, weight_decay=1e-4)
     criterion = nn.MSELoss()
 
@@ -121,6 +127,8 @@ def train_aero_model(
     scaler_path = artifact_dir / f"aero_{version_tag}_{model_family}_scaler.joblib"
 
     if model_family == "PyTorchMLPRegressor":
+        import torch
+
         pt_model, loss_history = _train_pytorch_regressor(X_train_scaled, y_train, epochs=epochs, seed=random_seed)
         pt_model.eval()
         with torch.no_grad():
@@ -211,8 +219,10 @@ def predict_aero_rows(
     X_scaled = scaler.transform(X)
 
     if model_family == "PyTorchMLPRegressor":
+        import torch
+
         ckpt = torch.load(artifact_path, map_location="cpu", weights_only=True)
-        model = PyTorchAeroRegressor(input_dim=ckpt["input_dim"])
+        model = _build_pytorch_aero_regressor(input_dim=ckpt["input_dim"])
         model.load_state_dict(ckpt["state_dict"])
         model.eval()
         with torch.no_grad():

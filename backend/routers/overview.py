@@ -3,7 +3,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from ..database import get_db
-from ..ml.model_registry import serialize_model_version
+from ..ml.model_registry import seed_initial_data_and_models, serialize_model_version
 from ..models import ActivityLog, AerodynamicObservation, Dataset, ModelVersion, SensorObservation
 
 router = APIRouter(prefix="/api/overview", tags=["Overview"])
@@ -11,6 +11,7 @@ router = APIRouter(prefix="/api/overview", tags=["Overview"])
 
 @router.get("")
 def get_command_overview(db: Session = Depends(get_db)):
+    seed_initial_data_and_models(db)
     datasets = db.query(Dataset).order_by(Dataset.id.asc()).all()
     sensor_models = (
         db.query(ModelVersion)

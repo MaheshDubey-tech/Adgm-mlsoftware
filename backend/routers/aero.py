@@ -3,20 +3,10 @@ import json
 from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
-import numpy as np
-import pandas as pd
 from sqlalchemy.orm import Session
 
 from ..database import DATASETS_DIR, get_db
-from ..ml.aero_engine import predict_aero_rows
-from ..ml.data_generator import (
-    AERO_ALL_FEATURES,
-    TEST_BODY_CONFIGS,
-    compute_aerodynamic_physics,
-    generate_synthetic_aero_dataset,
-    validate_and_clean_aero_df,
-)
-from ..ml.model_registry import log_activity, refresh_dataset_counts
+from ..ml.model_registry import log_activity, refresh_dataset_counts, seed_initial_data_and_models
 from ..models import AerodynamicObservation, Dataset, ModelVersion
 from ..schemas import AeroConditionInput, AeroGenerateRequest, ApproveObservationsRequest
 
@@ -73,6 +63,8 @@ def _get_aero_model(db: Session, model_version_id: Optional[int] = None) -> Opti
 
 @router.get("/config")
 def get_aero_config():
+    from ..ml.data_generator import AERO_ALL_FEATURES, TEST_BODY_CONFIGS
+
     return {
         "test_bodies": list(TEST_BODY_CONFIGS.keys()),
         "body_configs": TEST_BODY_CONFIGS,
@@ -88,6 +80,7 @@ def list_aero_observations(
     limit: int = 150,
     db: Session = Depends(get_db),
 ):
+    seed_initial_data_and_models(db)
     q = db.query(AerodynamicObservation)
     if dataset_id:
         q = q.filter(AerodynamicObservation.dataset_id == dataset_id)
@@ -102,6 +95,9 @@ def list_aero_observations(
     serialized = [_serialize_aero(r) for r in reversed(rows)]
 
     if active_model and serialized and active_model.target_column == "drag_coefficient":
+        import pandas as pd
+        from ..ml.aero_engine import predict_aero_rows
+
         df_tmp = pd.DataFrame(serialized)
         features = json.loads(active_model.selected_features_json)
         preds = predict_aero_rows(
@@ -133,6 +129,11 @@ def list_aero_observations(
 
 @router.post("/analyze")
 def analyze_aerodynamic_condition(payload: AeroConditionInput, db: Session = Depends(get_db)):
+    import numpy as np
+    import pandas as pd
+    from ..ml.aero_engine import predict_aero_rows
+    from ..ml.data_generator import compute_aerodynamic_physics
+
     phys = compute_aerodynamic_physics(
         test_body_type=payload.test_body_type,
         air_density_kg_m3=payload.air_density_kg_m3,
@@ -331,6 +332,9 @@ def analyze_aerodynamic_condition(payload: AeroConditionInput, db: Session = Dep
 
 @router.post("/generate")
 def generate_aero_data(payload: AeroGenerateRequest, db: Session = Depends(get_db)):
+    import pandas as pd
+    from ..ml.data_generator import generate_synthetic_aero_dataset
+
     df = generate_synthetic_aero_dataset(
         count=payload.count,
         seed=payload.seed,
@@ -413,6 +417,9 @@ async def upload_aero_csv(
     approve_for_training: bool = Form(True),
     db: Session = Depends(get_db),
 ):
+    import pandas as pd
+    from ..ml.data_generator import validate_and_clean_aero_df
+
     content = await file.read()
     try:
         raw_df = pd.read_csv(io.BytesIO(content))

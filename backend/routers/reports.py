@@ -7,7 +7,6 @@ from ..database import REPORTS_DIR, get_db
 from ..ml.model_registry import log_activity, serialize_model_version
 from ..models import AerodynamicObservation, Dataset, ModelVersion, SensorObservation
 from ..schemas import ReportRequest
-from ..services.report_generator import generate_research_pdf
 
 router = APIRouter(prefix="/api/reports", tags=["Research Reports"])
 
@@ -53,6 +52,8 @@ def get_report_preview(db: Session = Depends(get_db)):
 
 @router.post("/generate")
 def create_research_report(payload: ReportRequest, db: Session = Depends(get_db)):
+    from ..services.report_generator import generate_research_pdf
+
     info = generate_research_pdf(
         db=db,
         title=payload.title,
