@@ -1,10 +1,15 @@
 export type PageId =
-  | 'overview'
+  | 'studio-overview'
+  | 'studio-ml'
+  | 'studio-perf'
+  | 'studio-sims'
+  | 'studio-signal'
+  | 'studio-vv'
+  | 'studio-literature'
+  | 'studio-reports'
+  | 'studio-architecture'
   | 'sensors'
-  | 'aero'
-  | 'ml-lab'
-  | 'analytics'
-  | 'report';
+  | 'aero';
 
 export interface ModelVersion {
   id: number;

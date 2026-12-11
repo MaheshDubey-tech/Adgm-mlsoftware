@@ -4,9 +4,14 @@
 
 @layer base {
   body {
-    background-color: #050a14;
-    color: #e2e8f0;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #faf8f4;
+    color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: "Charter", "Georgia", "Times New Roman", serif;
+    color: #111111;
   }
 
   ::-webkit-scrollbar {
@@ -15,53 +20,70 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #070d19;
+    background: #efece4;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #1e2d4a;
+    background: #c9c0b0;
     border-radius: 4px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #2b426b;
   }
 }
 
 .aero-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(0, 212, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 212, 255, 0.035) 1px, transparent 1px);
-  background-size: 36px 36px;
+  background-color: #faf8f4;
 }
 
 .aero-card {
-  background: linear-gradient(160deg, rgba(16, 26, 46, 0.92) 0%, rgba(9, 16, 30, 0.96) 100%);
-  border: 1px solid rgba(30, 45, 74, 0.9);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  background-color: #ffffff;
+  border: 1px solid #ddd6c7;
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.04);
 }
 
 .aero-input {
-  background-color: #070d19;
-  border: 1px solid #1e2d4a;
-  color: #f1f5f9;
-  border-radius: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.875rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  background-color: #ffffff;
+  border: 1px solid #cfc7b8;
+  color: #111111;
+  border-radius: 0.45rem;
+  padding: 0.48rem 0.72rem;
+  font-size: 0.85rem;
 }
 
 .aero-input:focus {
   outline: none;
-  border-color: #00d4ff;
-  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15);
+  border-color: #111111;
+  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.08);
 }
 
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.85; }
-  50% { opacity: 0.4; }
+.studio-btn-primary {
+  background-color: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
+  border-radius: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: opacity 0.15s ease;
 }
 
-.status-pulse {
-  animation: pulseGlow 2.4s ease-in-out infinite;
+.studio-btn-primary:hover {
+  opacity: 0.88;
+}
+
+.studio-btn-primary:disabled {
+  opacity: 0.4;
+}
+
+.studio-btn-secondary {
+  background-color: #efece4;
+  color: #111111;
+  border: 1px solid #cfc7b8;
+  border-radius: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.studio-btn-secondary:hover {
+  background-color: #e6e1d6;
+  border-color: #111111;
 }

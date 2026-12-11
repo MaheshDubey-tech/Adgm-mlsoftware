@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .database import Base, SessionLocal, engine
 from .ml.model_registry import seed_initial_data_and_models
-from .routers import analytics, aero, ml, overview, reports, sensors
+from .routers import analytics, aero, ml, overview, reports, sensors, studio
 
 
 @asynccontextmanager
@@ -43,6 +43,7 @@ app.include_router(aero.router)
 app.include_router(ml.router)
 app.include_router(analytics.router)
 app.include_router(reports.router)
+app.include_router(studio.router)
 
 
 @app.get("/api/health")

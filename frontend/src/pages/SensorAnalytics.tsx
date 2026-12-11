@@ -234,10 +234,10 @@ export const SensorAnalytics: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="text-xs font-mono uppercase tracking-widest text-cyan-400">
+          <div className="text-xs font-mono uppercase tracking-widest text-[#57524A]">
             Module 1A • Telemetry Ingestion &amp; Diagnostics
           </div>
-          <h2 className="text-2xl font-bold text-white mt-0.5">Sensor Data Analytics</h2>
+          <h2 className="text-2xl font-bold text-[#111111] mt-0.5">Sensor Data Analytics</h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -299,17 +299,17 @@ export const SensorAnalytics: React.FC = () => {
         <form onSubmit={handleManualAnalyze} className="xl:col-span-2 aero-card rounded-xl p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-semibold text-white">Manual Sensor Observation &amp; Live ML Classification</h3>
-              <p className="text-xs text-slate-400">Validates bounds, extracts SNR/stability features, and classifies via active model.</p>
+              <h3 className="text-sm font-semibold text-[#111111]">Manual Sensor Observation &amp; Live ML Classification</h3>
+              <p className="text-xs text-[#57524A]">Validates bounds, extracts SNR/stability features, and classifies via active model.</p>
             </div>
             <div className="flex items-center gap-1.5">
-              <button type="button" onClick={() => applyPreset('normal')} className="px-2 py-1 text-[11px] font-mono rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <button type="button" onClick={() => applyPreset('normal')} className="px-2 py-1 text-[11px] font-mono rounded bg-emerald-500/15 text-[#111111] border border-emerald-500/30">
                 Normal Preset
               </button>
-              <button type="button" onClick={() => applyPreset('interference')} className="px-2 py-1 text-[11px] font-mono rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              <button type="button" onClick={() => applyPreset('interference')} className="px-2 py-1 text-[11px] font-mono rounded bg-amber-500/15 text-[#4A463F] border border-amber-500/30">
                 Interference
               </button>
-              <button type="button" onClick={() => applyPreset('anomaly')} className="px-2 py-1 text-[11px] font-mono rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">
+              <button type="button" onClick={() => applyPreset('anomaly')} className="px-2 py-1 text-[11px] font-mono rounded bg-rose-500/15 text-[#111111] border border-rose-500/30">
                 Anomaly
               </button>
             </div>
@@ -317,35 +317,35 @@ export const SensorAnalytics: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Channel</span>
+              <span className="text-[#57524A] font-mono">Channel</span>
               <input className="aero-input w-full" value={manual.channel_id} onChange={(e) => setManual({ ...manual, channel_id: e.target.value })} />
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Amplitude (V)</span>
+              <span className="text-[#57524A] font-mono">Amplitude (V)</span>
               <input type="number" step="0.01" className="aero-input w-full" value={manual.signal_amplitude} onChange={(e) => setManual({ ...manual, signal_amplitude: Number(e.target.value) })} />
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Noise Floor (dB)</span>
+              <span className="text-[#57524A] font-mono">Noise Floor (dB)</span>
               <input type="number" step="0.1" className="aero-input w-full" value={manual.noise_floor_db} onChange={(e) => setManual({ ...manual, noise_floor_db: Number(e.target.value) })} />
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">SNR (dB)</span>
+              <span className="text-[#57524A] font-mono">SNR (dB)</span>
               <input type="number" step="0.1" className="aero-input w-full" value={manual.snr_db} onChange={(e) => setManual({ ...manual, snr_db: Number(e.target.value) })} />
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Freq Drift (Hz)</span>
+              <span className="text-[#57524A] font-mono">Freq Drift (Hz)</span>
               <input type="number" step="0.1" className="aero-input w-full" value={manual.frequency_drift_hz} onChange={(e) => setManual({ ...manual, frequency_drift_hz: Number(e.target.value) })} />
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Jitter (ms)</span>
+              <span className="text-[#57524A] font-mono">Jitter (ms)</span>
               <input type="number" step="0.01" className="aero-input w-full" value={manual.sampling_jitter_ms} onChange={(e) => setManual({ ...manual, sampling_jitter_ms: Number(e.target.value) })} />
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Harmonic Dist (%)</span>
+              <span className="text-[#57524A] font-mono">Harmonic Dist (%)</span>
               <input type="number" step="0.1" className="aero-input w-full" value={manual.harmonic_distortion} onChange={(e) => setManual({ ...manual, harmonic_distortion: Number(e.target.value) })} />
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Packet Integrity (0-1)</span>
+              <span className="text-[#57524A] font-mono">Packet Integrity (0-1)</span>
               <input type="number" step="0.01" min="0" max="1" className="aero-input w-full" value={manual.packet_integrity} onChange={(e) => setManual({ ...manual, packet_integrity: Number(e.target.value) })} />
             </label>
           </div>
@@ -362,7 +362,7 @@ export const SensorAnalytics: React.FC = () => {
                 <option value="Signal Interference">Ground Truth: Signal Interference</option>
                 <option value="Sensor Anomaly">Ground Truth: Sensor Anomaly</option>
               </select>
-              <label className="inline-flex items-center gap-2 text-xs text-slate-300">
+              <label className="inline-flex items-center gap-2 text-xs text-[#3D3932]">
                 <input
                   type="checkbox"
                   checked={manual.approve_for_training}
@@ -382,23 +382,23 @@ export const SensorAnalytics: React.FC = () => {
           </div>
 
           {analysisResult && (
-            <div className="rounded-lg bg-[#070D19] border border-cyan-500/35 p-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div className="rounded-lg bg-[#FAF8F4] border border-cyan-500/35 p-3.5 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <div className="text-[11px] font-mono text-slate-400">
+                <div className="text-[11px] font-mono text-[#57524A]">
                   PREDICTION ({analysisResult.model_family} {analysisResult.model_version})
                 </div>
                 <div className="mt-1 flex items-center gap-2">
                   <StatusBadge status={analysisResult.predicted_label} />
-                  <span className="font-mono text-sm font-bold text-white">
+                  <span className="font-mono text-sm font-bold text-[#111111]">
                     {(analysisResult.confidence * 100).toFixed(1)}% confidence
                   </span>
                 </div>
               </div>
               <div className="flex flex-wrap gap-3 text-xs font-mono">
                 {Object.entries(analysisResult.probabilities).map(([k, v]) => (
-                  <div key={k} className="px-2.5 py-1 rounded bg-[#0B1424] border border-[#1E2D4A]">
-                    <span className="text-slate-400">{k}: </span>
-                    <span className="text-cyan-300">{(v * 100).toFixed(1)}%</span>
+                  <div key={k} className="px-2.5 py-1 rounded bg-[#0B1424] border border-[#DDD6C7]">
+                    <span className="text-[#57524A]">{k}: </span>
+                    <span className="text-[#111111]">{(v * 100).toFixed(1)}%</span>
                   </div>
                 ))}
               </div>
@@ -409,17 +409,17 @@ export const SensorAnalytics: React.FC = () => {
         {/* Synthetic + CSV Ingestion Stack */}
         <div className="space-y-4">
           <div className="aero-card rounded-xl p-4 space-y-3">
-            <div className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Sparkles className="w-4 h-4 text-cyan-300" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#111111]">
+              <Sparkles className="w-4 h-4 text-[#111111]" />
               Synthetic Telemetry Generator
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs">
               <label className="space-y-1">
-                <span className="text-slate-400 font-mono">Row Count</span>
+                <span className="text-[#57524A] font-mono">Row Count</span>
                 <input type="number" min={30} max={2000} className="aero-input w-full" value={synthCount} onChange={(e) => setSynthCount(Number(e.target.value))} />
               </label>
               <label className="space-y-1">
-                <span className="text-slate-400 font-mono">Random Seed</span>
+                <span className="text-[#57524A] font-mono">Random Seed</span>
                 <input type="number" className="aero-input w-full" value={synthSeed} onChange={(e) => setSynthSeed(Number(e.target.value))} />
               </label>
             </div>
@@ -439,15 +439,15 @@ export const SensorAnalytics: React.FC = () => {
           </div>
 
           <div className="aero-card rounded-xl p-4 space-y-3">
-            <div className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Upload className="w-4 h-4 text-blue-300" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#111111]">
+              <Upload className="w-4 h-4 text-[#111111]" />
               CSV Telemetry Upload &amp; Validation
             </div>
             <input
               type="file"
               accept=".csv"
               onChange={(e) => setCsvFile(e.target.files?.[0] || null)}
-              className="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-blue-500/20 file:text-blue-200 file:font-mono"
+              className="block w-full text-xs text-[#3D3932] file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-blue-500/20 file:text-blue-200 file:font-mono"
             />
             <button
               disabled={busy || !csvFile}
@@ -457,7 +457,7 @@ export const SensorAnalytics: React.FC = () => {
               Ingest &amp; Clean CSV
             </button>
             {csvReport && (
-              <div className="text-[11px] font-mono text-slate-300 bg-[#070D19] p-2.5 rounded border border-[#1E2D4A]">
+              <div className="text-[11px] font-mono text-[#3D3932] bg-[#FAF8F4] p-2.5 rounded border border-[#DDD6C7]">
                 Cleaned: {String(csvReport.cleaned_rows)} | Imputed: {String(csvReport.missing_values_imputed)} | Flagged: {String(csvReport.out_of_range_flagged)}
               </div>
             )}
@@ -468,8 +468,8 @@ export const SensorAnalytics: React.FC = () => {
       {/* Historical Observation Graphs */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="aero-card rounded-xl p-5">
-          <h3 className="text-sm font-semibold text-white mb-1">Signal-to-Noise &amp; Stability Telemetry</h3>
-          <p className="text-xs text-slate-400 mb-4">Historical sequence across latest 50 observations</p>
+          <h3 className="text-sm font-semibold text-[#111111] mb-1">Signal-to-Noise &amp; Stability Telemetry</h3>
+          <p className="text-xs text-[#57524A] mb-4">Historical sequence across latest 50 observations</p>
           <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData}>
@@ -485,8 +485,8 @@ export const SensorAnalytics: React.FC = () => {
         </div>
 
         <div className="aero-card rounded-xl p-5">
-          <h3 className="text-sm font-semibold text-white mb-1">Sampling Jitter &amp; Harmonic Distortion</h3>
-          <p className="text-xs text-slate-400 mb-4">Anomaly spikes indicate hardware fault or RF interference</p>
+          <h3 className="text-sm font-semibold text-[#111111] mb-1">Sampling Jitter &amp; Harmonic Distortion</h3>
+          <p className="text-xs text-[#57524A] mb-4">Anomaly spikes indicate hardware fault or RF interference</p>
           <div className="h-60">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData}>
@@ -506,13 +506,13 @@ export const SensorAnalytics: React.FC = () => {
       <div className="aero-card rounded-xl p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
-            <Database className="w-4 h-4 text-cyan-300" />
-            <h3 className="text-sm font-semibold text-white">Validated Observation Log &amp; Training Pool Approval</h3>
+            <Database className="w-4 h-4 text-[#111111]" />
+            <h3 className="text-sm font-semibold text-[#111111]">Validated Observation Log &amp; Training Pool Approval</h3>
           </div>
           <button
             disabled={!selectedIds.length || busy}
             onClick={handleApproveSelected}
-            className="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-mono disabled:opacity-40"
+            className="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-[#111111] text-xs font-mono disabled:opacity-40"
           >
             Approve Selected ({selectedIds.length}) for Training
           </button>
@@ -520,8 +520,8 @@ export const SensorAnalytics: React.FC = () => {
 
         <div className="overflow-x-auto max-h-80">
           <table className="w-full text-xs">
-            <thead className="sticky top-0 bg-[#0B1220] z-10">
-              <tr className="text-left text-slate-400 border-b border-[#1E2D4A] font-mono">
+            <thead className="sticky top-0 bg-[#FFFFFF] z-10">
+              <tr className="text-left text-[#57524A] border-b border-[#DDD6C7] font-mono">
                 <th className="py-2 pr-2">Sel</th>
                 <th className="py-2">ID</th>
                 <th className="py-2">Channel</th>
@@ -547,11 +547,11 @@ export const SensorAnalytics: React.FC = () => {
                       }
                     />
                   </td>
-                  <td className="py-2 font-mono text-slate-400">#{o.id}</td>
-                  <td className="py-2 font-mono text-slate-200">{o.channel_id}</td>
-                  <td className="py-2 font-mono text-cyan-300">{o.snr_db.toFixed(1)}</td>
-                  <td className="py-2 font-mono text-slate-300">{o.sampling_jitter_ms.toFixed(2)}</td>
-                  <td className="py-2 font-mono text-emerald-300">{o.stability_index.toFixed(1)}</td>
+                  <td className="py-2 font-mono text-[#57524A]">#{o.id}</td>
+                  <td className="py-2 font-mono text-[#111111]">{o.channel_id}</td>
+                  <td className="py-2 font-mono text-[#111111]">{o.snr_db.toFixed(1)}</td>
+                  <td className="py-2 font-mono text-[#3D3932]">{o.sampling_jitter_ms.toFixed(2)}</td>
+                  <td className="py-2 font-mono text-[#111111]">{o.stability_index.toFixed(1)}</td>
                   <td className="py-2">
                     <StatusBadge status={o.condition_label || o.predicted_label || 'Unlabeled'} />
                   </td>

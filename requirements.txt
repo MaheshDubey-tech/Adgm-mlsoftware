@@ -4,6 +4,7 @@ uvicorn==0.34.0
 sqlalchemy==2.0.36
 pydantic==2.10.4
 numpy==1.26.4
+scipy==1.13.1
 pandas==2.2.3
 scikit-learn==1.5.2
 torch==2.5.1+cpu; sys_platform == "linux"
@@ -11,5 +12,6 @@ torch==2.5.1; sys_platform != "linux"
 joblib==1.4.2
 reportlab==4.2.5
 python-multipart==0.0.20
+psutil==6.1.0
 pytest==8.3.4
 httpx==0.28.1

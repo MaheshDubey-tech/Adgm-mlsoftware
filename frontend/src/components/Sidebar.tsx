@@ -1,124 +1,87 @@
 import React from 'react';
-import {
-  Activity,
-  BarChart3,
-  Cpu,
-  FileText,
-  Radio,
-  ShieldCheck,
-  Wind,
-} from 'lucide-react';
 import { PageId } from '../types';
 
 interface SidebarProps {
   activePage: PageId;
   onSelectPage: (page: PageId) => void;
-  systemStatus?: string;
 }
 
-const NAV_ITEMS: { id: PageId; label: string; subtitle: string; icon: React.ReactNode }[] = [
-  {
-    id: 'overview',
-    label: 'Command Overview',
-    subtitle: 'System telemetry & models',
-    icon: <Activity className="w-4 h-4" />,
-  },
-  {
-    id: 'sensors',
-    label: 'Sensor Data Analytics',
-    subtitle: 'Signal quality & anomalies',
-    icon: <Radio className="w-4 h-4" />,
-  },
-  {
-    id: 'aero',
-    label: 'Aerodynamic Research Lab',
-    subtitle: 'Wind-tunnel & drag ML',
-    icon: <Wind className="w-4 h-4" />,
-  },
-  {
-    id: 'ml-lab',
-    label: 'Machine Learning Lab',
-    subtitle: 'Train & version models',
-    icon: <Cpu className="w-4 h-4" />,
-  },
-  {
-    id: 'analytics',
-    label: 'Performance Analytics',
-    subtitle: 'Metrics & distributions',
-    icon: <BarChart3 className="w-4 h-4" />,
-  },
-  {
-    id: 'report',
-    label: 'Research Report',
-    subtitle: 'Export competition PDF',
-    icon: <FileText className="w-4 h-4" />,
-  },
+const STUDIO_NAV: { id: PageId; short: string; label: string }[] = [
+  { id: 'studio-overview', short: '1. Overview', label: 'A. Research Overview' },
+  { id: 'studio-ml', short: '2. ML Benchmark', label: 'B. Independent ML Benchmark Lab' },
+  { id: 'studio-perf', short: '3. Compute Profiler', label: 'C. Embedded Performance Lab' },
+  { id: 'studio-sims', short: '4. Simulations', label: 'D. Engineering Simulation Lab' },
+  { id: 'studio-signal', short: '5. Signal Quality', label: 'E. Signal Quality Research' },
+  { id: 'studio-vv', short: '6. V&V Centre', label: 'F. Verification & Validation Centre' },
+  { id: 'studio-literature', short: '7. Literature', label: 'G. Research Literature Centre' },
+  { id: 'studio-reports', short: '8. Reports', label: 'H. Research Reports (PDF / CSV)' },
+  { id: 'studio-architecture', short: '9. Architecture', label: 'Conceptual System Visualization' },
 ];
 
-export const Sidebar: React.FC<SidebarProps> = ({
-  activePage,
-  onSelectPage,
-  systemStatus = 'OPERATIONAL',
-}) => {
-  return (
-    <aside className="w-full lg:w-72 shrink-0 bg-[#070D19] border-b lg:border-b-0 lg:border-r border-[#1E2D4A] flex flex-col justify-between">
-      <div>
-        <div className="p-5 border-b border-[#1E2D4A]">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-400/20 to-blue-600/30 border border-cyan-400/40 flex items-center justify-center shadow-[0_0_20px_rgba(0,212,255,0.18)]">
-              <Cpu className="w-5 h-5 text-cyan-300" />
-            </div>
-            <div>
-              <h1 className="text-base font-bold tracking-wider text-white">ADGM INTELLIGENCE</h1>
-              <p className="text-[11px] text-cyan-300/80 font-mono uppercase tracking-wider">
-                Aerospace ML Platform
-              </p>
-            </div>
-          </div>
-          <p className="mt-3 text-xs text-slate-400 leading-relaxed">
-            Machine Learning, Sensor Intelligence &amp; Aerodynamic Research Platform
-          </p>
-        </div>
+const EXTRA_NAV: { id: PageId; label: string }[] = [
+  { id: 'sensors', label: 'Sensor Data Analytics' },
+  { id: 'aero', label: 'Aerodynamic Research Lab' },
+];
 
-        <nav className="p-3 space-y-1.5">
-          {NAV_ITEMS.map((item) => {
+export const Sidebar: React.FC<SidebarProps> = ({ activePage, onSelectPage }) => {
+  return (
+    <aside className="w-full lg:w-72 shrink-0 bg-[#EFECE4] border-b lg:border-b-0 lg:border-r border-[#DCD5C7] flex flex-col">
+      <div className="p-5 border-b border-[#DCD5C7]">
+        <h1 className="text-xl font-bold font-serif text-[#111111]">ADGM Research Studio</h1>
+        <p className="mt-1.5 text-xs text-[#4A463F] leading-relaxed">
+          Computational Research, Machine Learning Benchmarking &amp; Engineering Validation Platform
+        </p>
+      </div>
+
+      <div className="p-3.5 flex-1">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#57524A] px-2 mb-2">
+          Research Pathway
+        </div>
+        <nav className="space-y-1.5">
+          {STUDIO_NAV.map((item) => {
             const active = activePage === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => onSelectPage(item.id)}
-                className={`w-full text-left px-3.5 py-2.5 rounded-lg transition-all duration-150 flex items-center gap-3 border ${
+                className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition border ${
                   active
-                    ? 'bg-gradient-to-r from-cyan-500/15 to-blue-600/10 border-cyan-400/40 text-white shadow-[0_0_16px_rgba(0,212,255,0.08)]'
-                    : 'border-transparent text-slate-400 hover:text-slate-100 hover:bg-slate-800/40'
+                    ? 'bg-[#111111] text-[#FFFFFF] border-[#111111] font-semibold'
+                    : 'bg-[#FFFFFF] text-[#111111] border-[#DDD6C7] hover:border-[#111111]'
                 }`}
               >
-                <span className={active ? 'text-cyan-300' : 'text-slate-500'}>{item.icon}</span>
-                <div className="min-w-0">
-                  <div className="text-sm font-medium truncate">{item.label}</div>
-                  <div className="text-[11px] text-slate-500 truncate">{item.subtitle}</div>
-                </div>
+                {item.label}
               </button>
             );
           })}
         </nav>
-      </div>
 
-      <div className="p-4 border-t border-[#1E2D4A] space-y-3 hidden lg:block">
-        <div className="rounded-lg bg-[#0B1424] border border-[#1E2D4A] p-3">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-slate-400 font-mono">ENGINE STATUS</span>
-            <span className="inline-flex items-center gap-1.5 text-emerald-400 font-mono font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 status-pulse" />
-              {systemStatus}
-            </span>
+        <div className="mt-5 pt-4 border-t border-[#DCD5C7]">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#57524A] px-2 mb-2">
+            Extended Research Modules
           </div>
-          <div className="mt-2 flex items-center gap-2 text-[11px] text-slate-400">
-            <ShieldCheck className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-            <span>Independent Non-Weaponized Research Mode</span>
-          </div>
+          <nav className="space-y-1.5">
+            {EXTRA_NAV.map((item) => {
+              const active = activePage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => onSelectPage(item.id)}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition border ${
+                    active
+                      ? 'bg-[#111111] text-[#FFFFFF] border-[#111111] font-semibold'
+                      : 'bg-[#FAF8F4] text-[#111111] border-[#DDD6C7] hover:border-[#111111]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
         </div>
       </div>
     </aside>
   );
 };
+
+export const PATHWAY_STEPS = STUDIO_NAV;

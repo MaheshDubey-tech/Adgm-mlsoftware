@@ -4,9 +4,12 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+try:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+except ImportError:
+    plt = None
 import pandas as pd
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
@@ -171,8 +174,9 @@ def generate_studio_pdf_report(
             ])
         story.append(_table(ml_tbl, widths=[0.95 * inch, 1.45 * inch, 1.4 * inch, 0.65 * inch, 0.65 * inch, 0.75 * inch, 1.25 * inch]))
         story.append(Spacer(1, 8))
-        chart_buf = _build_ml_chart_image(ml_rows)
-        story.append(Image(chart_buf, width=6.4 * inch, height=2.4 * inch))
+        if plt is not None:
+            chart_buf = _build_ml_chart_image(ml_rows)
+            story.append(Image(chart_buf, width=6.4 * inch, height=2.4 * inch))
     else:
         story.append(Paragraph("No ML benchmark runs recorded yet.", styles["StudioBody"]))
 

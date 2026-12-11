@@ -1,11 +1,13 @@
+import os
 from pathlib import Path
 
 STUDIO_ROOT = Path(__file__).resolve().parent.parent
-DB_PATH = STUDIO_ROOT / "database" / "adgm_research_studio.db"
-DATASETS_DIR = STUDIO_ROOT / "datasets"
-ASSETS_DIR = STUDIO_ROOT / "assets"
-REPORTS_DIR = STUDIO_ROOT / "reports" / "generated"
-MODELS_DIR = STUDIO_ROOT / "assets" / "models"
+_WRITABLE_ROOT = Path("/tmp/adgm_studio_data") if os.environ.get("VERCEL") else STUDIO_ROOT
+DB_PATH = _WRITABLE_ROOT / "database" / "adgm_research_studio.db"
+DATASETS_DIR = _WRITABLE_ROOT / "datasets"
+ASSETS_DIR = _WRITABLE_ROOT / "assets"
+REPORTS_DIR = _WRITABLE_ROOT / "reports" / "generated"
+MODELS_DIR = _WRITABLE_ROOT / "assets" / "models"
 
 for _d in (DB_PATH.parent, DATASETS_DIR, ASSETS_DIR, REPORTS_DIR, MODELS_DIR):
     _d.mkdir(parents=True, exist_ok=True)

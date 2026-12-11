@@ -15,19 +15,16 @@ export const ConfusionMatrix: React.FC<ConfusionMatrixProps> = ({
 
   return (
     <div>
-      {title && <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">{title}</h4>}
+      {title && <h4 className="text-xs font-semibold uppercase tracking-wider text-[#57524A] mb-3">{title}</h4>}
       <div className="overflow-x-auto">
         <table className="w-full text-xs border-collapse">
           <thead>
             <tr>
-              <th className="p-2 text-left text-slate-500 font-mono border border-[#1E2D4A] bg-[#070D19]">
+              <th className="p-2 text-left text-[#57524A] font-mono border border-[#DDD6C7] bg-[#EFECE4]">
                 True \ Pred
               </th>
               {labels.map((lbl) => (
-                <th
-                  key={lbl}
-                  className="p-2 text-center text-cyan-300 font-mono border border-[#1E2D4A] bg-[#070D19]"
-                >
+                <th key={lbl} className="p-2 text-center text-[#111111] font-mono border border-[#DDD6C7] bg-[#EFECE4]">
                   {lbl}
                 </th>
               ))}
@@ -36,22 +33,23 @@ export const ConfusionMatrix: React.FC<ConfusionMatrixProps> = ({
           <tbody>
             {matrix.map((row, rIdx) => (
               <tr key={labels[rIdx] || rIdx}>
-                <td className="p-2 font-mono text-slate-300 border border-[#1E2D4A] bg-[#070D19]">
+                <td className="p-2 font-mono text-[#111111] border border-[#DDD6C7] bg-[#FAF8F4]">
                   {labels[rIdx]}
                 </td>
                 {row.map((val, cIdx) => {
                   const ratio = val / maxVal;
-                  const isDiag = rIdx === cIdx;
-                  const bg = isDiag
-                    ? `rgba(16, 185, 129, ${0.12 + ratio * 0.45})`
-                    : val > 0
-                    ? `rgba(245, 158, 11, ${0.12 + ratio * 0.4})`
-                    : 'rgba(11, 18, 32, 0.7)';
+                  const bg =
+                    rIdx === cIdx && val > 0
+                      ? `rgba(17, 17, 17, ${0.14 + ratio * 0.72})`
+                      : val > 0
+                      ? 'rgba(221, 214, 199, 0.55)'
+                      : '#FFFFFF';
+                  const txtColor = rIdx === cIdx && ratio > 0.45 ? '#FFFFFF' : '#111111';
                   return (
                     <td
                       key={cIdx}
-                      style={{ backgroundColor: bg }}
-                      className="p-2.5 text-center font-mono font-semibold text-white border border-[#1E2D4A]"
+                      style={{ backgroundColor: bg, color: txtColor }}
+                      className="p-2.5 text-center font-mono font-semibold border border-[#DDD6C7]"
                     >
                       {val}
                     </td>

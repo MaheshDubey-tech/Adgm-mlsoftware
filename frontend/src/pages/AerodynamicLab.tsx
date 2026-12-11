@@ -154,14 +154,14 @@ export const AerodynamicLab: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="text-xs font-mono uppercase tracking-widest text-cyan-400">
+          <div className="text-xs font-mono uppercase tracking-widest text-[#57524A]">
             Module 1B • Non-Weaponized Wind-Tunnel Analytics
           </div>
-          <h2 className="text-2xl font-bold text-white mt-0.5">Aerodynamic Research Lab</h2>
+          <h2 className="text-2xl font-bold text-[#111111] mt-0.5">Aerodynamic Research Lab</h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono text-emerald-300">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono text-[#111111]">
             <Shield className="w-3.5 h-3.5" />
             Calibration Bodies Only • No Trajectory / Targeting
           </span>
@@ -200,19 +200,19 @@ export const AerodynamicLab: React.FC = () => {
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
         <div className="xl:col-span-2 aero-card rounded-xl p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold text-white">Controlled Wind-Tunnel Condition Parameters</h3>
-            <span className="text-xs font-mono text-cyan-300">
+            <h3 className="text-sm font-semibold text-[#111111]">Controlled Wind-Tunnel Condition Parameters</h3>
+            <span className="text-xs font-mono text-[#111111]">
               {mlEst ? `ML Model: ${mlEst.model_family} (${mlEst.model_version})` : 'Analytical Baseline'}
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Experiment ID</span>
+              <span className="text-[#57524A] font-mono">Experiment ID</span>
               <input className="aero-input w-full" value={inputs.experiment_id} onChange={(e) => setInputs({ ...inputs, experiment_id: e.target.value })} />
             </label>
             <label className="space-y-1 col-span-2 sm:col-span-2">
-              <span className="text-slate-400 font-mono">Non-Weaponized Test Body</span>
+              <span className="text-[#57524A] font-mono">Non-Weaponized Test Body</span>
               <select className="aero-input w-full" value={inputs.test_body_type} onChange={(e) => setInputs({ ...inputs, test_body_type: e.target.value })}>
                 {testBodies.map((b) => (
                   <option key={b} value={b}>{b}</option>
@@ -220,41 +220,41 @@ export const AerodynamicLab: React.FC = () => {
               </select>
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Air Density ρ (kg/m³)</span>
+              <span className="text-[#57524A] font-mono">Air Density ρ (kg/m³)</span>
               <input type="number" step="0.005" className="aero-input w-full" value={inputs.air_density_kg_m3} onChange={(e) => setInputs({ ...inputs, air_density_kg_m3: Number(e.target.value) })} />
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Air Velocity v (m/s)</span>
+              <span className="text-[#57524A] font-mono">Air Velocity v (m/s)</span>
               <input type="number" step="0.5" className="aero-input w-full" value={inputs.air_velocity_m_s} onChange={(e) => setInputs({ ...inputs, air_velocity_m_s: Number(e.target.value) })} />
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Temperature T (K)</span>
+              <span className="text-[#57524A] font-mono">Temperature T (K)</span>
               <input type="number" step="0.5" className="aero-input w-full" value={inputs.temperature_k} onChange={(e) => setInputs({ ...inputs, temperature_k: Number(e.target.value) })} />
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Static Pressure P (Pa)</span>
+              <span className="text-[#57524A] font-mono">Static Pressure P (Pa)</span>
               <input type="number" step="100" className="aero-input w-full" value={inputs.pressure_pa} onChange={(e) => setInputs({ ...inputs, pressure_pa: Number(e.target.value) })} />
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Ref Surface Area A (m²)</span>
+              <span className="text-[#57524A] font-mono">Ref Surface Area A (m²)</span>
               <input type="number" step="0.005" className="aero-input w-full" value={inputs.reference_area_m2} onChange={(e) => setInputs({ ...inputs, reference_area_m2: Number(e.target.value) })} />
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Char. Length L (m)</span>
+              <span className="text-[#57524A] font-mono">Char. Length L (m)</span>
               <input type="number" step="0.01" className="aero-input w-full" value={inputs.characteristic_length_m} onChange={(e) => setInputs({ ...inputs, characteristic_length_m: Number(e.target.value) })} />
             </label>
             <label className="space-y-1">
-              <span className="text-slate-400 font-mono">Angle of Attack (°)</span>
+              <span className="text-[#57524A] font-mono">Angle of Attack (°)</span>
               <input type="number" step="0.5" className="aero-input w-full" value={inputs.angle_of_attack_deg} onChange={(e) => setInputs({ ...inputs, angle_of_attack_deg: Number(e.target.value) })} />
             </label>
             <label className="space-y-1 col-span-2">
-              <span className="text-slate-400 font-mono">Optional Measured Wind-Tunnel Cd (for Error Analysis)</span>
+              <span className="text-[#57524A] font-mono">Optional Measured Wind-Tunnel Cd (for Error Analysis)</span>
               <input type="number" step="0.0001" placeholder="Leave blank to compare vs analytical physics" className="aero-input w-full" value={inputs.measured_cd} onChange={(e) => setInputs({ ...inputs, measured_cd: e.target.value })} />
             </label>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <label className="inline-flex items-center gap-2 text-xs text-slate-300">
+            <label className="inline-flex items-center gap-2 text-xs text-[#3D3932]">
               <input
                 type="checkbox"
                 checked={inputs.approve_for_training}
@@ -274,7 +274,7 @@ export const AerodynamicLab: React.FC = () => {
               <button
                 disabled={busy}
                 onClick={() => runAnalysis(true)}
-                className="px-3.5 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono text-xs hover:bg-emerald-500/25 transition"
+                className="px-3.5 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-[#111111] font-mono text-xs hover:bg-emerald-500/25 transition"
               >
                 Log Experiment
               </button>
@@ -286,12 +286,12 @@ export const AerodynamicLab: React.FC = () => {
         <div className="aero-card rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-cyan-300">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#111111]">
                 Wind-Tunnel Force Vector View
               </span>
               {phys && <StatusBadge status={phys.flow_regime} />}
             </div>
-            <div className="rounded-lg bg-[#050A14] border border-[#1E2D4A] p-3 mt-2">
+            <div className="rounded-lg bg-[#FAF8F4] border border-[#DDD6C7] p-3 mt-2">
               <svg viewBox="0 0 360 165" className="w-full h-40">
                 {/* Airflow streamlines */}
                 {[30, 55, 82, 110, 135].map((y) => (
@@ -350,19 +350,19 @@ export const AerodynamicLab: React.FC = () => {
           </div>
 
           {errAnalysis && (
-            <div className="mt-3 rounded-lg bg-[#070D19] border border-[#1E2D4A] p-3 space-y-1.5 text-xs font-mono">
-              <div className="text-slate-400">ERROR ANALYSIS ({errAnalysis.reference_source.replace('_', ' ').toUpperCase()})</div>
+            <div className="mt-3 rounded-lg bg-[#FAF8F4] border border-[#DDD6C7] p-3 space-y-1.5 text-xs font-mono">
+              <div className="text-[#57524A]">ERROR ANALYSIS ({errAnalysis.reference_source.replace('_', ' ').toUpperCase()})</div>
               <div className="flex justify-between">
-                <span className="text-slate-300">Reference Cd:</span>
-                <span className="text-white">{errAnalysis.reference_cd}</span>
+                <span className="text-[#3D3932]">Reference Cd:</span>
+                <span className="text-[#111111]">{errAnalysis.reference_cd}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-300">ML Estimate Cd:</span>
-                <span className="text-cyan-300">{errAnalysis.ml_estimated_cd}</span>
+                <span className="text-[#3D3932]">ML Estimate Cd:</span>
+                <span className="text-[#111111]">{errAnalysis.ml_estimated_cd}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-300">Abs / Rel Error:</span>
-                <span className={errAnalysis.pct_cd_error < 5 ? 'text-emerald-300' : 'text-amber-300'}>
+                <span className="text-[#3D3932]">Abs / Rel Error:</span>
+                <span className={errAnalysis.pct_cd_error < 5 ? 'text-[#111111]' : 'text-[#4A463F]'}>
                   {errAnalysis.abs_cd_error} ({errAnalysis.pct_cd_error}%)
                 </span>
               </div>
@@ -406,8 +406,8 @@ export const AerodynamicLab: React.FC = () => {
       {/* Charts: Airflow Velocity Sweep + Experimental vs ML Comparison */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="aero-card rounded-xl p-5">
-          <h3 className="text-sm font-semibold text-white mb-1">Airflow Velocity Sweep: Reference vs ML Drag Force</h3>
-          <p className="text-xs text-slate-400 mb-4">Drag force (N) across controlled tunnel velocities (15–115 m/s)</p>
+          <h3 className="text-sm font-semibold text-[#111111] mb-1">Airflow Velocity Sweep: Reference vs ML Drag Force</h3>
+          <p className="text-xs text-[#57524A] mb-4">Drag force (N) across controlled tunnel velocities (15–115 m/s)</p>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={result?.velocity_sweep || []}>
@@ -424,8 +424,8 @@ export const AerodynamicLab: React.FC = () => {
         </div>
 
         <div className="aero-card rounded-xl p-5">
-          <h3 className="text-sm font-semibold text-white mb-1">Experimental / Reference Cd vs ML Predicted Cd</h3>
-          <p className="text-xs text-slate-400 mb-4">Stored dataset parity across non-weaponized test bodies</p>
+          <h3 className="text-sm font-semibold text-[#111111] mb-1">Experimental / Reference Cd vs ML Predicted Cd</h3>
+          <p className="text-xs text-[#57524A] mb-4">Stored dataset parity across non-weaponized test bodies</p>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart>
@@ -444,11 +444,11 @@ export const AerodynamicLab: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="aero-card rounded-xl p-4 flex items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Sparkles className="w-4 h-4 text-cyan-300" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#111111]">
+              <Sparkles className="w-4 h-4 text-[#111111]" />
               Generate Synthetic Wind-Tunnel Batch
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">Creates 200 reproducible runs across all 5 test bodies.</p>
+            <p className="text-xs text-[#57524A] mt-0.5">Creates 200 reproducible runs across all 5 test bodies.</p>
           </div>
           <button
             disabled={busy}
@@ -460,8 +460,8 @@ export const AerodynamicLab: React.FC = () => {
         </div>
 
         <div className="aero-card rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-sm font-semibold text-white">
-            <Upload className="w-4 h-4 text-blue-300" />
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#111111]">
+            <Upload className="w-4 h-4 text-[#111111]" />
             <span>Upload Experimental Tunnel CSV</span>
           </div>
           <div className="flex items-center gap-2">
@@ -469,7 +469,7 @@ export const AerodynamicLab: React.FC = () => {
               type="file"
               accept=".csv"
               onChange={(e) => setCsvFile(e.target.files?.[0] || null)}
-              className="text-xs text-slate-300 max-w-[180px]"
+              className="text-xs text-[#3D3932] max-w-[180px]"
             />
             <button
               disabled={busy || !csvFile}

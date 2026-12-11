@@ -270,7 +270,7 @@ export const CommandOverview: React.FC<CommandOverviewProps> = ({ onNavigate }) 
               <h3 className="text-sm font-semibold text-white">Recent ML Experiments</h3>
             </div>
             <button
-              onClick={() => onNavigate('ml-lab')}
+              onClick={() => onNavigate('studio-ml')}
               className="text-xs font-mono text-cyan-300 hover:underline"
             >
               Train New Version →
