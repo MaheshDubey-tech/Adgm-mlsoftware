@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -54,5 +55,5 @@ def health_check():
 
 
 FRONTEND_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
-if FRONTEND_DIST.exists():
+if FRONTEND_DIST.exists() and not os.environ.get("VERCEL"):
     app.mount("/", StaticFiles(directory=str(FRONTEND_DIST), html=True), name="frontend")

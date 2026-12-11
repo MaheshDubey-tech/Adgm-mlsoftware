@@ -1,3 +1,4 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 fastapi==0.115.6
 uvicorn==0.34.0
 sqlalchemy==2.0.36
@@ -5,7 +6,8 @@ pydantic==2.10.4
 numpy==1.26.4
 pandas==2.2.3
 scikit-learn==1.5.2
-torch==2.5.1
+torch==2.5.1+cpu; sys_platform == "linux"
+torch==2.5.1; sys_platform != "linux"
 joblib==1.4.2
 reportlab==4.2.5
 python-multipart==0.0.20

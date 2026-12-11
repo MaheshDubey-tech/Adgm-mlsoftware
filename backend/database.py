@@ -1,9 +1,11 @@
+import os
 from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
+# Vercel Serverless Functions have a read-only bundle filesystem except /tmp
+DATA_DIR = Path("/tmp/adgm_data") if os.environ.get("VERCEL") else (BASE_DIR / "data")
 DATASETS_DIR = DATA_DIR / "datasets"
 MODELS_DIR = DATA_DIR / "models"
 REPORTS_DIR = DATA_DIR / "reports"
